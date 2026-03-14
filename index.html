@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Diego Alves de Oliveira - ID: 78952</title>
+
+
+<!--This element helps to centre the content on the page-->
+  <style>
+    body{
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body>
+
+<span id="value" style="font-size: 40px; color: #222;">0</span>
+
+<div id="button-container">
+  <button id="decrease" class="btn">Decrease</button>
+  <button id="reset" class="btn">Reset</button>
+  <button id="increase" class="btn">Increase</button>
+</div>
+
+<script>
+  // Variable to store the current count
+  let count = 0;
+
+  // Selecting the display element and the parent container
+  const valueDisplay = document.getElementById("value");
+  const buttonContainer = document.getElementById("button-container");
+
+  // Event listener on the container (delegation)
+  buttonContainer.addEventListener("click", (event) => {
+
+    // Check if the clicked element has the "btn" class
+    if (event.target.classList.contains("btn")) {
+
+      const targetId = event.target.id;
+
+      // 1. Update the count value based on the button ID
+      if (targetId === "decrease") {
+        count = count - 1;
+      } else if (targetId === "increase") {
+        count = count + 1;
+      } else {
+        count = 0;
+      }
+
+      // 2. Apply the correct color based on the value
+      if (count > 0) {
+        valueDisplay.style.color = "green";
+      } else if (count < 0) {
+        valueDisplay.style.color = "red";
+      } else {
+        valueDisplay.style.color = "#222";
+      }
+
+      // 3. Update the screen text using .innerText
+      valueDisplay.innerText = count;
+    }
+  });
+</script>
+
+</body>
+</html>
